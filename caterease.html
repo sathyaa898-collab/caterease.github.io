@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>CaterEase – Catering Booking</title>
+<meta name="claude:search" content="CaterEase is a catering booking app. Browse catering services, food menus and packages, estimate prices by guest count, book events, pay an advance, and manage bookings. Includes a customer dashboard and admin dashboard. Warm brown and cream food-themed design; similar to a restaurant or event-booking site.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--br:#8B4513;--sa:#F4A460;--cr:#FFF8E7;--wh:#FFFFFF;--tx:#3a2412;--mu:#7a6552;--ln:#ecdcc0;--card:#fff;--bg:#FFF8E7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--tx:#f6e9d4;--mu:#c9b399;--ln:#4a3322;--card:#2a1c12;--bg:#1d130c;--cr:#2a1c12}}
+:root[data-theme=dark]{--tx:#f6e9d4;--mu:#c9b399;--ln:#4a3322;--card:#2a1c12;--bg:#1d130c;--cr:#2a1c12}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 'DM Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0 0 .5em}
+a{color:inherit}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--br);color:#fff;display:flex;align-items:center;gap:14px;padding:10px 18px;flex-wrap:wrap}
+header b{font:800 1.4rem Fraunces,serif;cursor:pointer}
+nav{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+nav a{padding:6px 10px;border-radius:8px;text-decoration:none;font-size:.92rem;color:#fbe9d2}
+nav a.on,nav a:hover{background:rgba(255,255,255,.18);color:#fff}
+.w{max-width:1080px;margin:auto;padding:26px 18px}
+.btn{background:var(--br);color:#fff;border:0;border-radius:10px;padding:11px 18px;font:700 .95rem 'DM Sans',sans-serif;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{filter:brightness(1.15)}.btn.alt{background:var(--sa);color:#3a2412}.btn.ghost{background:transparent;color:var(--br);border:1.5px solid var(--br)}.btn.sm{padding:6px 11px;font-size:.82rem}.btn.red{background:#b3321f}
+:focus-visible{outline:3px solid var(--sa);outline-offset:2px}
+.hero{background:linear-gradient(115deg,#5c2e0c,#8B4513 55%,#c98240);color:#fff;padding:56px 18px}
+.hero .w{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);font-weight:800}
+.plate{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:3.2rem;text-align:center}
+.plate span{background:rgba(255,255,255,.14);border-radius:18px;padding:14px 0;animation:pop .7s both}
+.plate span:nth-child(2n){animation-delay:.15s}.plate span:nth-child(3n){animation-delay:.3s}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:16px;overflow:hidden}
+.card .pic{height:110px;display:grid;place-items:center;font-size:3.4rem;background:linear-gradient(135deg,#F4A460,#ffd9a8)}
+.card .bd{padding:14px}.card h3{font-size:1.1rem;margin-bottom:.2em}
+.mu{color:var(--mu);font-size:.88rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:99px;margin-right:4px}
+.veg{background:#dff3dc;color:#1c6b25}.nv{background:#fbdcd5;color:#a02a14}
+.st-Pending{background:#fde9b8;color:#7a5200}.st-Confirmed{background:#dff3dc;color:#1c6b25}.st-Completed{background:#dbe7fb;color:#1c3f86}.st-Cancelled{background:#eee;color:#666}
+.pkgs .card.hot{border:2px solid var(--sa)}
+.price{font:800 1.5rem Fraunces,serif;color:var(--br)}
+@media(prefers-color-scheme:dark){.price{color:var(--sa)}}
+ul.ft{padding-left:18px;margin:8px 0}
+label{display:block;font-weight:700;font-size:.88rem;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid var(--ln);border-radius:10px;font:inherit;background:var(--card);color:var(--tx)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.panel{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:20px}
+.est{background:var(--br);color:#fff;border-radius:16px;padding:20px;position:sticky;top:80px}
+.est .price{color:var(--sa)}
+.split{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;align-items:start}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}
+.chip{border:1.5px solid var(--br);background:transparent;color:var(--tx);border-radius:99px;padding:5px 13px;cursor:pointer;font:inherit;font-size:.88rem}
+.chip.on{background:var(--br);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--ln);vertical-align:top}
+.tw{overflow-x:auto}
+.mod{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;z-index:50;padding:16px}
+.mod>div{background:var(--card);border-radius:18px;padding:22px;max-width:420px;width:100%;max-height:90vh;overflow:auto}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#2a1c12;color:#fff;padding:10px 18px;border-radius:12px;z-index:99;display:none}
+.wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#25d366;color:#fff;border-radius:99px;padding:12px 16px;font-weight:700;text-decoration:none;z-index:20;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+footer{background:var(--br);color:#fbe9d2;padding:26px 18px;text-align:center;font-size:.9rem}
+@media(max-width:760px){.hero .w,.split,.row{grid-template-columns:1fr}.est{position:static}}
+</style></head><body>
+<header><b data-go="home">🍛 CaterEase</b><nav id="nav"></nav><span id="auth"></span></header>
+<main id="app"></main>
+<footer>CaterEase · 12 Anna Salai, Chennai · +91 98765 43210 · hello@caterease.demo<br><a href="https://www.google.com/maps/search/?api=1&query=Anna+Salai+Chennai" target="_blank" rel="noopener">View on Google Maps</a></footer>
+<a class="wa" href="https://wa.me/919876543210?text=Hi%20CaterEase%2C%20I%20have%20a%20catering%20enquiry" target="_blank" rel="noopener">💬 WhatsApp</a>
+<div id="toast"></div><div id="modal"></div>
+<script>
+const $=s=>document.querySelector(s),inr=n=>'₹'+Math.round(n).toLocaleString('en-IN'),KEY='ce_v1';
+const SV=[['💍','Wedding Catering','Multi-course feasts for 100–2000 guests'],['🎂','Birthday Party Catering','Fun menus, snacks and cakes'],['🏢','Corporate Catering','Meetings, launches, conferences'],['🍛','Traditional South Indian','Banana-leaf meals, served traditionally'],['🫓','North Indian Catering','Tandoor, curries and breads'],['🍽️','Buffet Catering','Self-serve spreads with live refills'],['⛺','Outdoor Catering','Gardens, farms and beaches'],['🥂','Engagement & Reception','Elegant plated or buffet service']];
+const CATS=['Welcome Drinks','Starters','Main Course','South Indian Meals','North Indian Food','Desserts','Ice Creams','Snacks','Special Items'];
+const M=(n,c,e,v,p,d)=>({id:'m'+Math.random().toString(36).slice(2,8),n,c,e,v,p,d});
+function seed(){return{users:[{id:'u0',name:'Admin',email:'admin@caterease.com',pass:'admin123',phone:'',role:'admin'},{id:'u1',name:'Priya Raman',email:'priya@demo.com',pass:'demo123',phone:'9840012345',role:'user'}],
+menu:[M('Rose Milk','Welcome Drinks','🥤',1,40,'Chilled rose milk with basil seeds'),M('Fresh Lime Mint','Welcome Drinks','🍹',1,35,'Sparkling mint cooler'),M('Paneer Tikka','Starters','🍢',1,90,'Charred tandoori paneer'),M('Chicken 65','Starters','🍗',0,110,'Chennai-style spicy fry'),M('Gobi Manchurian','Starters','🥦',1,70,'Crisp cauliflower in tangy sauce'),M('Veg Biryani','Main Course','🍚',1,140,'Seeraga samba with raita'),M('Mutton Biryani','Main Course','🍖',0,260,'Dum-cooked with tender mutton'),M('Chicken Chettinad','Main Course','🥘',0,170,'Black pepper and fennel gravy'),M('Banana Leaf Meals','South Indian Meals','🍃',1,180,'Sambar, rasam, poriyal, kootu, payasam'),M('Ghee Pongal & Vada','South Indian Meals','🥣',1,90,'Breakfast classic'),M('Butter Naan & Dal Makhani','North Indian Food','🫓',1,150,'Slow-simmered black dal'),M('Butter Chicken','North Indian Food','🍛',0,190,'Creamy tomato gravy'),M('Gulab Jamun','Desserts','🍡',1,45,'Warm with rose syrup'),M('Rasmalai','Desserts','🍮',1,60,'Saffron milk dumplings'),M('Kesari Bath','Desserts','🟧',1,35,'Semolina, ghee, cashew'),M('Vanilla Ice Cream','Ice Creams','🍨',1,40,'Classic scoop'),M('Badam Kulfi','Ice Creams','🍦',1,55,'Almond kulfi'),M('Samosa Chaat','Snacks','🥟',1,50,'Crisp samosa, chutneys, sev'),M('Medhu Vada','Snacks','🍩',1,30,'Crisp outside, fluffy inside'),M('Live Dosa Counter','Special Items','🥞',1,120,'Made fresh on the spot'),M('Live Chaat Counter','Special Items','🥗',1,100,'Pani puri, bhel and more')],
+pkgs:[{id:'p1',n:'Basic Package',p:250,d:'Affordable catering for small functions',f:['Basic menu','Standard serving']},{id:'p2',n:'Premium Package',p:450,d:'Special catering for weddings and family events',f:['Multiple food varieties','Desserts','Professional serving'],hot:1},{id:'p3',n:'Luxury Package',p:850,d:'Premium food experience for grand celebrations',f:['Custom menu','Live food counters','Premium desserts','Professional service']},{id:'p4',n:'Custom Package',p:0,d:'Create your own catering package',f:['Choose dishes','Select guest count','Personalized pricing']}],
+bookings:[{id:'B1001',uid:'u1',type:'Wedding',date:'2027-02-14',time:'11:00',loc:'Adyar, Chennai',guests:250,diet:'Veg',pkg:'Premium Package',extras:[],total:112500,paid:33750,status:'Confirmed',made:'2026-12-01'}],
+pays:[{id:'R5001',bid:'B1001',uid:'u1',amt:33750,mode:'UPI',on:'2026-12-01'}],fav:{},
+reviews:[['Priya R.',5,'Our wedding lunch for 250 was flawless. The banana leaf meals were the talk of the day.'],['Karthik S.',5,'Corporate lunch for 80, on time and piping hot. Booking took two minutes.'],['Meena D.',4,'Lovely live dosa counter at my son’s birthday. Kids loved the ice cream.']]}}
+let db,me=null,bk={};
+try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!db)db=seed();
+try{me=sessionStorage.getItem('ce_me')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
+const user=()=>db.users.find(u=>u.id===me);
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2600)};
+const go=p=>{location.hash=p};
+const modal=h=>{$('#modal').innerHTML=h?'<div class="mod"><div>'+h+'</div></div>':''};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dish=m=>`<div class="card"><div class="pic">${m.e}</div><div class="bd"><span class="tag ${m.v?'veg':'nv'}">${m.v?'Veg':'Non-veg'}</span><span class="mu">${m.c}</span><h3>${esc(m.n)}</h3><div class="mu">${esc(m.d)}</div><p style="margin:8px 0 0;display:flex;justify-content:space-between;align-items:center"><b>${inr(m.p)}/plate</b><button class="btn sm ghost" data-a="fav" data-id="${m.id}">${(db.fav[me]||[]).includes(m.id)?'♥ Saved':'♡ Save'}</button></p></div></div>`;
+const pk=p=>`<div class="card ${p.hot?'hot':''}"><div class="bd"><h3>${esc(p.n)}</h3><div class="price">${p.p?inr(p.p)+'<small class="mu">/plate</small>':'Your pick'}</div><p class="mu">${esc(p.d)}</p><ul class="ft">${p.f.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul><button class="btn alt" data-a="pick" data-id="${p.id}">Choose package</button></div></div>`;
+const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+const V={
+home:()=>`<section class="hero"><div class="w"><div><h1>Great food for the days you remember.</h1><p style="font-size:1.1rem;max-width:34ch">Weddings, birthdays, corporate lunches and family functions. Pick a package, set your guest count and see the price instantly.</p><button class="btn alt" data-go="book" style="font-size:1.05rem">Book Your Catering</button></div><div class="plate"><span>🍛</span><span>🥘</span><span>🍨</span><span>🥞</span><span>🍢</span><span>🍮</span></div></div></section>
+<div class="w"><h2>Popular catering services</h2><div class="grid">${SV.slice(0,4).map(s=>svc(s)).join('')}</div>
+<h2 style="margin-top:34px">Featured menu</h2><div class="grid">${db.menu.filter((m,i)=>[5,8,11,19].includes(i)).map(dish).join('')}</div>
+<h2 style="margin-top:34px">Special packages</h2><div class="grid pkgs">${db.pkgs.slice(0,3).map(pk).join('')}</div>
+<h2 style="margin-top:34px">What customers say</h2><div class="grid">${db.reviews.map(r=>`<div class="card"><div class="bd"><div style="color:#d98a1c">${stars(r[1])}</div><p>${esc(r[2])}</p><b>${esc(r[0])}</b></div></div>`).join('')}</div>
+<p style="margin-top:20px"><button class="btn ghost" data-a="rev">Write a review</button></p></div>`,
+about:()=>`<div class="w"><h2>About CaterEase</h2><p style="max-width:62ch">We are a Chennai catering team with 15 years of experience. Our chefs cook for weddings, offices and homes, and CaterEase brings the whole booking, from menu to payment, into one place. Every booking gets a named coordinator who confirms details within one working day.</p></div>`,
+services:()=>`<div class="w"><h2>Catering services</h2><div class="grid">${SV.map(svc).join('')}</div></div>`,
+menu:()=>{const f=bk.mf||{c:'All',v:'all',q:''};const l=db.menu.filter(m=>(f.c=='All'||m.c==f.c)&&(f.v=='all'||(f.v=='v')==!!m.v)&&m.n.toLowerCase().includes(f.q.toLowerCase()));
+return`<div class="w"><h2>Food menu</h2><div class="row"><input id="q" placeholder="Search dishes" value="${esc(f.q)}"><select id="vf"><option value="all">All food</option><option value="v" ${f.v=='v'?'selected':''}>Vegetarian</option><option value="n" ${f.v=='n'?'selected':''}>Non-vegetarian</option></select></div>
+<div class="chips">${['All',...CATS].map(c=>`<button class="chip ${f.c==c?'on':''}" data-a="cat" data-id="${c}">${c}</button>`).join('')}</div>
+<div class="grid">${l.map(dish).join('')||'<p class="mu">No dishes match. Try another search or category.</p>'}</div></div>`},
+packages:()=>`<div class="w"><h2>Catering packages</h2><div class="grid pkgs">${db.pkgs.map(pk).join('')}</div></div>`,
+gallery:()=>`<div class="w"><h2>Gallery</h2><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr))">${db.menu.map(m=>`<div class="card"><div class="pic" style="height:130px">${m.e}</div><div class="bd mu">${esc(m.n)}</div></div>`).join('')}</div></div>`,
+contact:()=>`<div class="w"><h2>Contact us</h2><div class="split"><div class="panel"><label>Name</label><input id="cn"><label>Message</label><textarea id="cm" rows="4"></textarea><p><button class="btn" data-a="msg">Send message</button></p></div><div class="panel"><p><b>Phone</b><br>+91 98765 43210</p><p><b>Email</b><br>hello@caterease.demo</p><p><b>Address</b><br>12 Anna Salai, Chennai</p><a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Anna+Salai+Chennai">Open in Google Maps</a></div></div></div>`,
+login:()=>`<div class="w" style="max-width:440px"><div class="panel"><h2>Log in</h2><label>Email</label><input id="le" type="email"><label>Password</label><input id="lp" type="password"><p><button class="btn" data-a="login">Log in</button> <button class="btn ghost" data-a="forgot">Forgot password</button></p><p class="mu">Demo customer: priya@demo.com / demo123<br>Demo admin: admin@caterease.com / admin123</p><p>New here? <a href="#register">Create an account</a></p></div></div>`,
+register:()=>`<div class="w" style="max-width:440px"><div class="panel"><h2>Create account</h2><label>Full name</label><input id="rn"><label>Email</label><input id="re" type="email"><label>Phone</label><input id="rph" type="tel"><label>Password (6+ characters)</label><input id="rp" type="password"><p><button class="btn" data-a="reg">Create account</button></p></div></div>`,
+book:()=>{if(!me)return gate('book a catering');const p=db.pkgs;return`<div class="w"><h2>Book catering</h2><div class="split"><div class="panel">
+<div class="row"><div><label>Event type</label><select id="b_type">${['Wedding','Birthday Party','Corporate Event','Family Function','Engagement / Reception'].map(t=>`<option ${bk.type==t?'selected':''}>${t}</option>`).join('')}</select></div><div><label>Guests</label><input id="b_g" type="number" min="10" value="${bk.g||50}"></div></div>
+<div class="row"><div><label>Date</label><input id="b_d" type="date" min="2026-12-10" value="${bk.d||''}"></div><div><label>Time</label><input id="b_t" type="time" value="${bk.t||'12:00'}"></div></div>
+<label>Event location</label><input id="b_l" placeholder="Venue and area" value="${esc(bk.l||'')}">
+<div class="row"><div><label>Menu type</label><select id="b_v"><option value="Veg">Vegetarian</option><option value="Non-Veg" ${bk.v=='Non-Veg'?'selected':''}>Non-vegetarian (+₹120/plate)</option></select></div><div><label>Package</label><select id="b_p">${p.map(x=>`<option value="${x.id}" ${bk.p==x.id?'selected':''}>${x.n}${x.p?' – '+inr(x.p):''}</option>`).join('')}</select></div></div>
+<label id="exl">Customize menu</label><div id="ex" class="grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px"></div>
+<label>Special requests</label><textarea id="b_n" rows="2"></textarea></div>
+<div class="est"><h3>Estimated price</h3><div id="est"></div><button class="btn alt" style="width:100%;margin-top:14px" data-a="submit">Submit booking request</button></div></div></div>`},
+dashboard:()=>{if(!me)return gate('see your dashboard');const u=user(),b=db.bookings.filter(x=>x.uid==me),py=db.pays.filter(x=>x.uid==me),fv=(db.fav[me]||[]).map(i=>db.menu.find(m=>m.id==i)).filter(Boolean);
+return`<div class="w"><h2>Hello, ${esc(u.name)}</h2><h3>My bookings</h3><div class="panel tw">${b.length?`<table><tr><th>ID</th><th>Event</th><th>Date</th><th>Guests</th><th>Total</th><th>Paid</th><th>Status</th><th></th></tr>${b.map(x=>`<tr><td>${x.id}</td><td>${esc(x.type)}<br><span class="mu">${esc(x.pkg)}</span></td><td>${x.date}</td><td>${x.guests}</td><td>${inr(x.total)}</td><td>${inr(x.paid)}</td><td><span class="tag st-${x.status}">${x.status}</span></td><td>${x.status=='Pending'||x.status=='Confirmed'?`<button class="btn sm red" data-a="cancel" data-id="${x.id}">Cancel</button>`:''} ${x.paid<x.total&&x.status!='Cancelled'?`<button class="btn sm" data-a="pay" data-id="${x.id}">Pay</button>`:''}</td></tr>`).join('')}</table>`:'<p class="mu">No bookings yet. <a href="#book">Book your first event</a>.</p>'}</div>
+<h3 style="margin-top:24px">Payment history</h3><div class="panel tw">${py.length?`<table><tr><th>Receipt</th><th>Booking</th><th>Amount</th><th>Mode</th><th>Date</th></tr>${py.map(x=>`<tr><td>${x.id}</td><td>${x.bid}</td><td>${inr(x.amt)}</td><td>${x.mode}</td><td>${x.on}</td></tr>`).join('')}</table>`:'<p class="mu">No payments yet.</p>'}</div>
+<h3 style="margin-top:24px">Saved menus</h3><div class="grid">${fv.map(dish).join('')||'<p class="mu">Tap Save on any dish in the menu.</p>'}</div>
+<h3 style="margin-top:24px">Edit profile</h3><div class="panel row"><div><label>Name</label><input id="pn" value="${esc(u.name)}"></div><div><label>Phone</label><input id="pp" value="${esc(u.phone||'')}"></div><div><button class="btn" data-a="prof">Save profile</button></div></div></div>`},
+admin:()=>{const u=user();if(!u||u.role!='admin')return gate('open the admin dashboard','Admin access only. Log in as admin@caterease.com.');const t=bk.at||'Bookings',paid=db.pays.reduce((s,x)=>s+x.amt,0),pend=db.bookings.filter(x=>x.status!='Cancelled').reduce((s,x)=>s+x.total-x.paid,0);let body='';
+if(t=='Bookings')body=`<table><tr><th>ID</th><th>Customer</th><th>Event</th><th>Date</th><th>Total</th><th>Status</th></tr>${db.bookings.map(x=>`<tr><td>${x.id}</td><td>${esc((db.users.find(y=>y.id==x.uid)||{}).name||'')}</td><td>${esc(x.type)}, ${x.guests} guests<br><span class="mu">${esc(x.loc)}</span></td><td>${x.date}</td><td>${inr(x.total)}</td><td><select data-st="${x.id}">${['Pending','Confirmed','Completed','Cancelled'].map(s=>`<option ${x.status==s?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')}</table>`;
+if(t=='Customers')body=`<table><tr><th>Name</th><th>Email</th><th>Phone</th><th>Bookings</th></tr>${db.users.filter(x=>x.role=='user').map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.email)}</td><td>${esc(x.phone||'-')}</td><td>${db.bookings.filter(b=>b.uid==x.id).length}</td></tr>`).join('')}</table>`;
+if(t=='Menu')body=`<div class="row"><input id="an" placeholder="Dish name"><input id="ap" type="number" placeholder="Price per plate"></div><div class="row"><select id="ac">${CATS.map(c=>`<option>${c}</option>`).join('')}</select><select id="av"><option value="1">Veg</option><option value="0">Non-veg</option></select></div><p><button class="btn" data-a="addm">Add dish</button></p><table>${db.menu.map(m=>`<tr><td>${m.e} ${esc(m.n)}</td><td>${m.c}</td><td>${inr(m.p)}</td><td><button class="btn sm red" data-a="delm" data-id="${m.id}">Delete</button></td></tr>`).join('')}</table>`;
+if(t=='Packages')body=`<table>${db.pkgs.filter(x=>x.p).map(x=>`<tr><td>${x.n}</td><td><input type="number" value="${x.p}" data-pp="${x.id}" style="max-width:130px"> per plate</td></tr>`).join('')}</table><p class="mu">Prices save when you leave the field.</p>`;
+if(t=='Payments')body=`<table><tr><th>Receipt</th><th>Booking</th><th>Amount</th><th>Mode</th><th>Date</th></tr>${db.pays.map(x=>`<tr><td>${x.id}</td><td>${x.bid}</td><td>${inr(x.amt)}</td><td>${x.mode}</td><td>${x.on}</td></tr>`).join('')}</table>`;
+return`<div class="w"><h2>Admin dashboard</h2><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr))"><div class="panel"><div class="mu">Revenue received</div><div class="price">${inr(paid)}</div></div><div class="panel"><div class="mu">Balance due</div><div class="price">${inr(pend)}</div></div><div class="panel"><div class="mu">Bookings</div><div class="price">${db.bookings.length}</div></div><div class="panel"><div class="mu">Pending requests</div><div class="price">${db.bookings.filter(x=>x.status=='Pending').length}</div></div></div>
+<div class="chips" style="margin-top:20px">${['Bookings','Customers','Menu','Packages','Payments'].map(x=>`<button class="chip ${t==x?'on':''}" data-a="atab" data-id="${x}">${x}</button>`).join('')}</div><div class="panel tw">${body}</div></div>`}};
+function svc(s){return`<div class="card"><div class="pic">${s[0]}</div><div class="bd"><h3>${s[1]}</h3><p class="mu">${s[2]}</p><button class="btn sm alt" data-a="svc" data-id="${s[1]}">Book this</button></div></div>`}
+function gate(w,m){return`<div class="w"><div class="panel"><h2>Please log in</h2><p>${m||'Log in to '+w+'.'}</p><a class="btn" href="#login">Log in</a> <a class="btn ghost" href="#register">Create account</a></div></div>`}
+function est(){const g=Math.max(0,+$('#b_g').value||0),p=db.pkgs.find(x=>x.id==$('#b_p').value),nv=$('#b_v').value=='Non-Veg',ex=[...document.querySelectorAll('.xc:checked')].map(x=>db.menu.find(m=>m.id==x.value)),exp=ex.reduce((s,m)=>s+m.p,0),pp=(p.p||0)+exp+(nv&&p.p?120:0),sub=g*pp,gst=sub*.05;
+$('#exl').textContent=p.p?'Add extra dishes (+ price per plate)':'Choose your dishes (price per plate)';
+$('#est').innerHTML=`<p>${g} guests × ${inr(pp)}/plate<br><span style="opacity:.8">${p.n}${nv?', non-veg':''}${ex.length?', '+ex.length+' dishes':''}</span></p><p>Food ${inr(sub)}<br>GST 5% ${inr(gst)}</p><div class="price">${inr(sub+gst)}</div><p style="opacity:.85">Advance (30%): ${inr((sub+gst)*.3)}</p>`;return{g,p,nv,ex,total:Math.round(sub+gst)}}
+function exlist(){const nv=$('#b_v').value=='Non-Veg',keep=[...document.querySelectorAll('.xc:checked')].map(x=>x.value);$('#ex').innerHTML=db.menu.filter(m=>nv||m.v).map(m=>`<label style="font-weight:400;margin:0"><input type="checkbox" class="xc" value="${m.id}" style="width:auto" ${keep.includes(m.id)?'checked':''}> ${m.e} ${esc(m.n)} <span class="mu">${inr(m.p)}</span></label>`).join('');est()}
+function payModal(id,def){const b=db.bookings.find(x=>x.id==id),due=b.total-b.paid;modal(`<h3>Pay for ${id}</h3><p class="mu">Balance ${inr(due)}. Demo payment: no real money moves.</p><label>Amount</label><select id="pa"><option value="${Math.round(Math.min(due,b.total*.3))}">Advance 30% – ${inr(Math.min(due,b.total*.3))}</option><option value="${due}" ${def?'':''}>Full balance – ${inr(due)}</option></select><label>Method</label><select id="pm"><option>UPI</option><option>Credit card</option><option>Debit card</option><option>Net banking</option></select><div id="pf"><label>UPI ID</label><input id="pi" placeholder="name@bank"></div><p><button class="btn" data-a="dopay" data-id="${id}">Pay now</button> <button class="btn ghost" data-a="close">Pay later</button></p>`)}
+function receipt(r){modal(`<h3>Payment receipt</h3><p>Receipt <b>${r.id}</b><br>Booking ${r.bid}<br>${inr(r.amt)} paid by ${r.mode}<br>${r.on}</p><p class="mu">Booking notification sent to your account. We will confirm within one working day.</p><button class="btn" data-a="close">Done</button>`)}
+const A={
+close:()=>modal(''),
+fav:e=>{if(!me)return go('login');const l=db.fav[me]=db.fav[me]||[],i=l.indexOf(e.id);i<0?l.push(e.id):l.splice(i,1);save();render()},
+cat:e=>{bk.mf=bk.mf||{c:'All',v:'all',q:''};bk.mf.c=e.id;render()},
+pick:e=>{bk.p=e.id;go('book')},svc:e=>{bk.type=e.id.includes('Wedding')?'Wedding':e.id.includes('Birthday')?'Birthday Party':e.id.includes('Corporate')?'Corporate Event':e.id.includes('Engagement')?'Engagement / Reception':'Family Function';go('book')},
+msg:()=>{if(!$('#cm').value.trim())return toast('Write a message first');toast('Message sent. We will reply soon.');$('#cm').value=''},
+rev:()=>modal(`<h3>Write a review</h3><label>Your name</label><input id="rvn"><label>Rating</label><select id="rvr"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select><label>Review</label><textarea id="rvt" rows="3"></textarea><p><button class="btn" data-a="rvs">Post review</button> <button class="btn ghost" data-a="close">Cancel</button></p>`),
+rvs:()=>{if(!$('#rvt').value.trim())return toast('Add a few words');db.reviews.unshift([$('#rvn').value||'Guest',+$('#rvr').value,$('#rvt').value]);save();modal('');render();toast('Thanks for your review')},
+login:()=>{const u=db.users.find(x=>x.email==$('#le').value.trim().toLowerCase()&&x.pass==$('#lp').value);if(!u)return toast('Email or password is wrong');me=u.id;try{sessionStorage.setItem('ce_me',me)}catch(e){}go(u.role=='admin'?'admin':'dashboard');toast('Welcome, '+u.name)},
+reg:()=>{const n=$('#rn').value.trim(),m=$('#re').value.trim().toLowerCase(),p=$('#rp').value;if(!n||!/\S+@\S+\.\S+/.test(m)||p.length<6)return toast('Enter name, a valid email and a 6+ character password');if(db.users.some(x=>x.email==m))return toast('That email is already registered');const u={id:'u'+Date.now(),name:n,email:m,pass:p,phone:$('#rph').value,role:'user'};db.users.push(u);save();me=u.id;try{sessionStorage.setItem('ce_me',me)}catch(e){}go('dashboard');toast('Account created')},
+forgot:()=>modal(`<h3>Reset password</h3><label>Your email</label><input id="fe"><label>New password</label><input id="fp" type="password"><p><button class="btn" data-a="reset">Reset</button> <button class="btn ghost" data-a="close">Cancel</button></p><p class="mu">Demo only: a real service would email a reset link.</p>`),
+reset:()=>{const u=db.users.find(x=>x.email==$('#fe').value.trim().toLowerCase());if(!u||$('#fp').value.length<6)return toast('Check the email and use 6+ characters');u.pass=$('#fp').value;save();modal('');toast('Password updated. Log in now.')},
+logout:()=>{me=null;try{sessionStorage.removeItem('ce_me')}catch(e){}go('home');render()},
+submit:()=>{const e=est(),d=$('#b_d').value,l=$('#b_l').value.trim();if(!d||!l||e.g<10)return toast('Add a date, a location and at least 10 guests');if(!e.p.p&&!e.ex.length)return toast('Pick at least one dish for a custom package');
+const b={id:'B'+(1000+db.bookings.length+1+Math.floor(Math.random()*90)),uid:me,type:$('#b_type').value,date:d,time:$('#b_t').value,loc:l,guests:e.g,diet:$('#b_v').value,pkg:e.p.n,extras:e.ex.map(x=>x.n),total:e.total,paid:0,status:'Pending',made:new Date().toISOString().slice(0,10),note:$('#b_n').value};db.bookings.push(b);save();bk={};payModal(b.id);toast('Booking '+b.id+' submitted')},
+dopay:e=>{const b=db.bookings.find(x=>x.id==e.id),amt=+$('#pa').value,r={id:'R'+Math.floor(5000+Math.random()*4999),bid:b.id,uid:b.uid,amt,mode:$('#pm').value,on:new Date().toISOString().slice(0,10)};b.paid+=amt;db.pays.push(r);save();receipt(r);render()},
+pay:e=>payModal(e.id),
+cancel:e=>{const b=db.bookings.find(x=>x.id==e.id);b.status='Cancelled';save();render();toast('Booking cancelled')},
+prof:()=>{const u=user();u.name=$('#pn').value||u.name;u.phone=$('#pp').value;save();render();toast('Profile saved')},
+atab:e=>{bk.at=e.id;render()},
+addm:()=>{const n=$('#an').value.trim(),p=+$('#ap').value;if(!n||!p)return toast('Add a name and price');db.menu.push(M(n,$('#ac').value,'🍽️',+$('#av').value,p,'Added by admin'));save();render();toast('Dish added')},
+delm:e=>{db.menu=db.menu.filter(m=>m.id!=e.id);save();render()}};
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)return go(g.dataset.go);const a=e.target.closest('[data-a]');if(a)A[a.dataset.a](a.dataset)});
+document.addEventListener('input',e=>{const t=e.target;if(t.id=='q'){bk.mf=bk.mf||{c:'All',v:'all',q:''};bk.mf.q=t.value;const p=t.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(p,p)}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id=='vf'){bk.mf=bk.mf||{c:'All',v:'all',q:''};bk.mf.v=t.value;render()}
+if(t.id=='b_v')exlist();else if(t.id&&t.id.startsWith('b_')||t.classList.contains('xc'))est();
+if(t.dataset.st){db.bookings.find(x=>x.id==t.dataset.st).status=t.value;save();render();toast('Status updated')}
+if(t.dataset.pp){db.pkgs.find(x=>x.id==t.dataset.pp).p=+t.value||0;save();toast('Price updated')}
+if(t.id=='pm')$('#pf').innerHTML=t.value=='UPI'?'<label>UPI ID</label><input placeholder="name@bank">':'<label>Card number</label><input placeholder="4111 1111 1111 1111"><div class="row"><div><label>Expiry</label><input placeholder="MM/YY"></div><div><label>CVV</label><input placeholder="123"></div></div>'});
+function render(){const p=(location.hash||'#home').slice(1),k=V[p]?p:'home',u=user();
+['b_d','b_g','b_l','b_t','b_type','b_p','b_v'].forEach(i=>{const n=$('#'+i);if(n)bk[{b_d:'d',b_g:'g',b_l:'l',b_t:'t',b_type:'type',b_p:'p',b_v:'v'}[i]]=n.value});
+$('#app').innerHTML=V[k]();
+const L=[['home','Home'],['about','About'],['services','Services'],['menu','Menu'],['packages','Packages'],['gallery','Gallery'],['book','Book'],['contact','Contact']];if(u)L.push([u.role=='admin'?'admin':'dashboard',u.role=='admin'?'Admin':'My Bookings']);
+$('#nav').innerHTML=L.map(x=>`<a href="#${x[0]}" class="${x[0]==k?'on':''}">${x[1]}</a>`).join('');
+$('#auth').innerHTML=u?`<button class="btn sm alt" data-a="logout">Log out</button>`:`<a class="btn sm alt" href="#login">Log in</a>`;
+if(k=='book')exlist();window.scrollTo(0,0)}
+window.addEventListener('hashchange',render);render();
+</script></body></html>
